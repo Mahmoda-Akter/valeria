@@ -1,5 +1,7 @@
 import DeleteProduct from '@/component/Deletecloth';
 import EditProduct from '@/component/Editecloth';
+import { auth } from '@/lib/auth';
+import { headers } from 'next/headers';
 import React from 'react';
 
 const Manageproductpage = async () => {
@@ -17,10 +19,16 @@ const Manageproductpage = async () => {
     //     console.error("Error fetching products:", error);
     // }
 
-    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/product`, {
-        // headers: {
-        //     authorization: `Bearer ${token}`
-        // }
+    // const { data: tokenData } = await authClient.token();
+    const { token } = await auth.api.getToken({
+        headers: await headers()
+    })
+    console.log(token)
+
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/seller/my/products`, {
+        headers: {
+            authorization: `Bearer ${token}`
+        }
     })
     const clothdata = await res.json()
     console.log(clothdata, "from manageproduct")
